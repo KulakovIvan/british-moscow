@@ -1,0 +1,9 @@
+function locate(items,space){
+const pts=items.map(([a,b])=>({a,b,x:a,y:b}))
+for(let iter=0;iter<200;iter++){
+for(let i=0;i<pts.length;i++){
+let p=pts[i],pull=iter<145?.041:0;p.x+=(p.a-p.x)*pull;p.y+=(p.b-p.y)*pull
+for(let j=0;j<i;j++){
+let q=pts[j],x=p.x-q.x||.001,y=p.y-q.y||.001,d=Math.hypot(x,y)
+if(d<space){let f=(space-d)/d*.5;p.x+=x*f;p.y+=y*f;q.x-=x*f;q.y-=y*f}
+}}}return pts}
